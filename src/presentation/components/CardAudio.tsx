@@ -4,9 +4,11 @@ interface CardAudioProps {
     audio: Audio;
 }
 
+const IMAGEM_PADRAO = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&q=80';
+
 export function CardAudio ({ audio }: CardAudioProps){
     //Converte Segundos em minutos (ex: 1800s -> 30min)
-    const duracaoEmMinutos = Math.floor(audio.duracaoEmSegundos / 60);
+    const duracaoEmMinutos = Math.floor((audio.duracaoEmSegundos || 0) / 60);
 
     return (
         <div style={{
@@ -20,9 +22,14 @@ export function CardAudio ({ audio }: CardAudioProps){
             textAlign: 'left',
         }}>
             <img
-                src={audio.capaUrl}
+                src={audio.capaUrl || IMAGEM_PADRAO}
                 alt={audio.titulo}
-                style={{ width: '100%, borderRadius: 6px', height: '140px', objectFit: 'cover'}}
+                onError={(e) => {
+                    const imagem = e.currentTarget;
+                    imagem.onerror = null;
+                    imagem.src = IMAGEM_PADRAO;
+                }}
+                style={{ width: '100%', borderRadius: '6px', height: '140px', objectFit: 'cover'}}
             />
 
             <h3 style={{ margin: '12px 0 4px 0', fontSize: '1rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>

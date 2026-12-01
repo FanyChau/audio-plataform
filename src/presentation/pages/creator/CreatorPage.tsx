@@ -1,12 +1,14 @@
 import { useState } from "react";
 import type {  SyntheticEvent } from "react";
 import type { Audio } from "../../../domain/entities/Audio";
-import { MockAudioRepository } from "../../../data/repositories/MockAudioRepository";
+//import { MockAudioRepository } from "../../../data/repositories/MockAudioRepository";
+import type { AudioRepositoryProtocol } from '../../../data/protocols/AudioRepositoryProtocol';
 
-//Instancia o repositorio para salvar os dados
-const audioRepository = new MockAudioRepository();
+interface CreatorPageProps {
+    repository: AudioRepositoryProtocol;
+}
 
-export function CreatorPage()  {
+export function CreatorPage({ repository }: CreatorPageProps)  {
     const[titulo, setTitulo] = useState('');
     const[artista, setArtista] = useState('');
     const[duracao, setDuracao] = useState('');
@@ -23,18 +25,22 @@ export function CreatorPage()  {
             return;
         }
 
+        //
+        const duracaoNumerica = Number(duracao);
+        const duracaEmSegundos = duracaoNumerica > 0 ? duracaoNumerica * 60 : 1800;
+        const IMAGEM_PADRAO = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&q=80'
         const novoAudio: Audio = {
             id:Date.now().toString(),
             titulo,
             artista,
-            duracaoEmSegundos: Number(duracao),
-            urlFicheiro: urlFicheiro || 'https://www.soundhelix.com/exemples/mp3/SoudHelix-Song-1.mp3',
-            capaUrl: capaUrl || 'https://images.unsplash.com/photo-151116711782779-c97d3d27a1d4?w=300&q=80',
+            duracaoEmSegundos: duracaEmSegundos,
+            urlFicheiro: urlFicheiro.trim() !== '' ? urlFicheiro :'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+            capaUrl: capaUrl.trim() ! == '' ? capaUrl.trim() : IMAGEM_PADRAO,
             categoria,
             criadoEm: new Date()
         };
 
-        await audioRepository.salvar(novoAudio);
+        await repository.salvar(novoAudio);
         setMensagem('Audio publicado com sucesso!');
 
         //Limpar formulario
@@ -92,12 +98,25 @@ export function CreatorPage()  {
                 <select
                     value={categoria}
                     onChange={(e) => setCategoria(e.target.value as 'musica' | 'podcast' | 'estudo')}
-                    style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #333', backgroundColor: "#282828", color: '#fff' }}
-                    />
-                    <option value={"musica"}>Musica</option>
-                    <option value={"podcast"}>Podcast</option>
+                    style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #333', backgroundColor: "#282828", color: '#fff',
+                    cursor: 'pointer'
+                    }}>
+                    <option value="musica">Musica</option>
+                    <option value="podcast">Podcast</option>
                     <option value="estudo">Estudo</option>
+                </select>
             </div>
+               <div>
+          <label style={{ display: 'block', marginBottom: '8px' }}>URL da Capa (opcional):</label>
+          <input 
+            type="text" 
+            placeholder="Deixe vazio para capa automática"
+            value={capaUrl} 
+            onChange={(e) => setCapaUrl(e.target.value)} 
+            style={{ width: '100%', padding: '8px', borderRadius: '4px', border: '1px solid #333', backgroundColor: '#282828', color: '#fff' }}
+          />
+        </div>
+
 
             <button
                 type="submit"

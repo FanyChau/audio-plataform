@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react';
 import type { Audio } from '../../../domain/entities/Audio';
-import { MockAudioRepository } from '../../../data/repositories/MockAudioRepository';
+//import { MockAudioRepository } from '../../../data/repositories/MockAudioRepository';
+import type { AudioRepositoryProtocol } from '../../../data/protocols/AudioRepositoryProtocol';
 import { CardAudio } from '../../components/CardAudio';
 
-//Instanciamos o repositorio que crumpe o contrato
-const audioRepository = new MockAudioRepository;
+interface ListenerPageProps {
+    repository: AudioRepositoryProtocol;
+}
 
-export function ListenerPage(){
+export function ListenerPage({repository}: ListenerPageProps){
     const [audios, setAudios] = useState<Audio[]>([]);
-    const [carregando, setCarregando] = useState<boolean>(true);
+    const [carregando, setCarregando] = useState(true);
 
     useEffect(() => {
         async function carregarAudios(){
             try {
-                const dados = await audioRepository.buscarTodos();
+                const dados = await repository.buscarTodos();
                 setAudios(dados)
             }finally{
                 setCarregando(false);
@@ -21,7 +23,7 @@ export function ListenerPage(){
         }
 
         carregarAudios();
-    }, []);
+    }, [repository]);
 
     return (
         <div style={{padding: '24px', backgroundColor: '#121212', minHeight: '100vh', color: '#fff'}}>

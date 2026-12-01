@@ -9,7 +9,7 @@ const MOCK_AUDIOS: Audio[] = [
     artista: 'Podcast Dev',
     duracaoEmSegundos: 1800,
     urlFicheiro: 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300&q=80',
-    capaUrl: 'https://picsum.photos/200?random=1',
+    capaUrl: 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=300&q=80',
     categoria: 'podcast',
     criadoEm: new Date()
     },
@@ -19,7 +19,7 @@ const MOCK_AUDIOS: Audio[] = [
         artista: 'Aula Tech',
         duracaoEmSegundos: 900,
         urlFicheiro: 'https://images.unsplash.com/photo-1511671782779-c97d3d2a1d4?w=300&q=80',
-        capaUrl: 'https://picsum.photos/200/200?random=2',
+        capaUrl: 'https://images.unsplash.com/photo-1511671782779-c97d3d2a1d4?w=300&q=80',
         categoria: 'estudo',
         criadoEm: new Date()
     }
